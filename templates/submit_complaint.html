@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<div class="container">
+    <h1>Submit Complaint</h1>
+
+    <form method="POST">
+        <input type="text" name="title" placeholder="Complaint Title" required>
+        <textarea name="description" rows="5" placeholder="Describe your issue..." required></textarea>
+        <button type="submit">Submit Complaint</button>
+    </form>
+
+    <div class="nav-links">
+        <a href="/user_dashboard">Back to Dashboard</a>
+    </div>
+</div>

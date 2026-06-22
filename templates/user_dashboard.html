@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<div class="container">
+    <h1>Welcome {{ session['username'] }}</h1>
+
+    <div class="nav-links">
+        <a href="/submit_complaint">Submit Complaint</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h2>Your Complaints</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+        </tr>
+
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>
+                {% if c[4] == "Pending" %}
+                    <span class="status-pending">{{ c[4] }}</span>
+                {% elif c[4] == "In Progress" %}
+                    <span class="status-progress">{{ c[4] }}</span>
+                {% else %}
+                    <span class="status-resolved">{{ c[4] }}</span>
+                {% endif %}
+            </td>
+            <td>{{ c[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>

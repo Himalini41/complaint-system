@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Complaint Status for {{ session.username }}</h2>
+    <a href="/user_dashboard">Back to Dashboard</a> | 
+    <a href="/logout">Logout</a>
+    <hr>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+            <th>Created At</th>
+            <th>Last Updated</th>
+        </tr>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>{{ c[4] }}</td>
+            <td>{{ c[5] if c[5] else 'Not Assigned' }}</td>
+            <td>{{ c[6] }}</td>
+            <td>{{ c[7] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

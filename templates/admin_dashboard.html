@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="card">
+        <h2>All Complaints</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User ID</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint[0] }}</td>
+                    <td>{{ complaint[1] }}</td>
+                    <td>{{ complaint[2] }}</td>
+
+                    <td>
+                        {% if complaint[4] == "Pending" %}
+                            <span class="status pending">Pending</span>
+                        {% elif complaint[4] == "In Progress" %}
+                            <span class="status progress">In Progress</span>
+                        {% else %}
+                            <span class="status resolved">Resolved</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ complaint[5] }}</td>
+
+                    <td>
+                        <form method="POST" action="/update_status/{{ complaint[0] }}">
+                            <input type="text" name="assigned_to" placeholder="Assign To">
+
+                            <select name="status">
+                                <option>Pending</option>
+                                <option>In Progress</option>
+                                <option>Resolved</option>
+                            </select>
+
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
